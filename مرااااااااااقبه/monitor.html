@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مراقبة الشاشة - نظام المراقبة عن بعد</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>👁️ مراقبة الشاشة</h2>
+                <p>بث مباشر للشاشة</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html">
+                    <i class="fas fa-home"></i> الرئيسية
+                </a>
+                <a href="dashboard.html">
+                    <i class="fas fa-tachometer-alt"></i> لوحة التحكم
+                </a>
+                <a href="monitor.html" class="active">
+                    <i class="fas fa-desktop"></i> مراقبة الشاشة
+                </a>
+                <a href="control.html">
+                    <i class="fas fa-gamepad"></i> التحكم عن بعد
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Screen Controls -->
+            <div class="card">
+                <h2><i class="fas fa-desktop"></i> الشاشة الحية المباشرة</h2>
+                
+                <div class="screen-controls">
+                    <button class="btn btn-primary" onclick="startLiveScreen()">
+                        <i class="fas fa-play"></i> بدء البث المباشر
+                    </button>
+                    <button class="btn btn-warning" onclick="pauseScreen()">
+                        <i class="fas fa-pause"></i> إيقاف مؤقت
+                    </button>
+                    <button class="btn btn-success" onclick="takeScreenshot()">
+                        <i class="fas fa-camera"></i> لقطة شاشة
+                    </button>
+                    <button class="btn btn-danger" onclick="stopScreen()">
+                        <i class="fas fa-stop"></i> إيقاف البث
+                    </button>
+                </div>
+
+                <!-- Live Screen Container -->
+                <div class="live-screen-container">
+                    <div class="screen-viewer" id="screenViewer">
+                        <div class="screen-placeholder">
+                            <i class="fas fa-desktop" style="font-size: 4rem; margin-bottom: 20px;"></i>
+                            <h3>شاشة المراقبة</h3>
+                            <p>انقر على "بدء البث المباشر" لعرض الشاشة الحية</p>
+                            <p>جودة البث: <span id="currentQuality">عالية</span></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Screen Info -->
+                    <div class="screen-info">
+                        <div class="info-item">
+                            <strong>حالة البث:</strong>
+                            <span id="streamStatus" class="status-offline">متوقف</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>معدل التحديث:</strong>
+                            <span id="refreshRateInfo">0 إطار/ثانية</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>الدقة:</strong>
+                            <span id="screenResolution">1920x1080</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>آخر تحديث:</strong>
+                            <span id="lastScreenUpdate">--:--:--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recording Controls -->
+            <div class="card">
+                <h2><i class="fas fa-video"></i> تسجيل الشاشة</h2>
+                
+                <div class="recording-controls">
+                    <button class="btn btn-primary" onclick="startRecording()" id="startRecordBtn">
+                        <i class="fas fa-record-vinyl"></i> بدء التسجيل
+                    </button>
+                    <button class="btn btn-danger" onclick="stopRecording()" id="stopRecordBtn" disabled>
+                        <i class="fas fa-stop"></i> إيقاف التسجيل
+                    </button>
+                    <button class="btn btn-warning" onclick="viewRecordings()">
+                        <i class="fas fa-folder-open"></i> المشاهد المسجلة
+                    </button>
+                </div>
+
+                <div class="recording-info">
+                    <div class="recording-status">
+                        <strong>حالة التسجيل:</strong>
+                        <span id="recordingStatus">غير نشط</span>
+                    </div>
+                    <div class="recording-timer">
+                        <strong>مدة التسجيل:</strong>
+                        <span id="recordingTimer">00:00:00</span>
+                    </div>
+                    <div class="file-size">
+                        <strong>حجم الملف:</strong>
+                        <span id="fileSize">0 MB</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen Settings -->
+            <div class="card">
+                <h2><i class="fas fa-cog"></i> إعدادات الشاشة</h2>
+                
+                <div class="settings-grid">
+                    <div class="form-group">
+                        <label>جودة البث:</label>
+                        <select class="form-control" id="streamQuality" onchange="updateStreamQuality()">
+                            <option value="low">منخفضة (سريعة)</option>
+                            <option value="medium">متوسطة</option>
+                            <option value="high" selected>عالية (واضحة)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>معدل التحديث:</label>
+                        <select class="form-control" id="frameRate" onchange="updateFrameRate()">
+                            <option value="1">1 إطار/ثانية</option>
+                            <option value="5">5 إطار/ثانية</option>
+                            <option value="10" selected>10 إطار/ثانية</option>
+                            <option value="30">30 إطار/ثانية</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>نوع البث:</label>
+                        <select class="form-control" id="streamType" onchange="updateStreamType()">
+                            <option value="fullscreen">شاشة كاملة</option>
+                            <option value="window" selected>نافذة محددة</option>
+                            <option value="region">منطقة محددة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>جودة التسجيل:</label>
+                        <select class="form-control" id="recordQuality" onchange="updateRecordQuality()">
+                            <option value="480p">480p (منخفضة)</option>
+                            <option value="720p">720p (متوسطة)</option>
+                            <option value="1080p" selected>1080p (عالية)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Log -->
+            <div class="card">
+                <h2><i class="fas fa-clipboard-list"></i> سجل مراقبة الشاشة</h2>
+                <div class="activity-log" id="monitorLog">
+                    <div class="log-entry">👁️ جاهز لمراقبة الشاشة</div>
+                    <div class="log-entry">🔧 النظام يعمل بشكل طبيعي</div>
+                    <div class="log-entry">📹 إمكانية التسجيل متاحة</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="monitor.js"></script>
+</body>
+</html>

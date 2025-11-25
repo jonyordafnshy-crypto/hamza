@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام المراقبة عن بعد - التحكم في الأجهزة</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🖥️ نظام المراقبة عن بعد</h1>
+            <p>التحكم الكامل في الأجهزة البعيدة - مراقبة وإدارة آمنة</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="row">
+            <!-- Server Card -->
+            <div class="col">
+                <div class="card">
+                    <h2><i class="fas fa-server"></i> إنشاء خادم مراقبة</h2>
+                    <p>قم بإنشاء خادم للتحكم في الأجهزة البعيدة ومراقبتها</p>
+                    
+                    <div class="form-group">
+                        <label for="serverPort">رقم المنفذ:</label>
+                        <input type="number" id="serverPort" class="form-control" value="8080" min="1000" max="65535">
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="createServer()">
+                        <i class="fas fa-play"></i> تشغيل الخادم
+                    </button>
+                    
+                    <div id="serverStatus" class="connection-status" style="display: none;">
+                        <div class="status-dot connecting"></div>
+                        <span>جاري تشغيل الخادم...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client Card -->
+            <div class="col">
+                <div class="card">
+                    <h2><i class="fas fa-desktop"></i> الاتصال بجهاز</h2>
+                    <p>الاتصال بجهاز بعيد للتحكم والمراقبة</p>
+                    
+                    <div class="form-group">
+                        <label for="clientIP">عنوان الخادم:</label>
+                        <input type="text" id="clientIP" class="form-control" placeholder="مثال: 192.168.1.100">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="clientPort">منفذ الخادم:</label>
+                        <input type="number" id="clientPort" class="form-control" value="8080">
+                    </div>
+                    
+                    <button class="btn btn-success" onclick="connectToServer()">
+                        <i class="fas fa-plug"></i> الاتصال الآن
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Connection Info -->
+        <div class="card">
+            <h2><i class="fas fa-info-circle"></i> معلومات الاتصال</h2>
+            
+            <div id="connectionInfo" style="display: none;">
+                <div class="form-group">
+                    <label>كود الاتصال:</label>
+                    <input type="text" id="connectionCode" class="form-control" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label>عنوانك الحالي:</label>
+                    <input type="text" id="localIP" class="form-control" readonly>
+                </div>
+                
+                <button class="btn btn-warning" onclick="copyConnectionInfo()">
+                    <i class="fas fa-copy"></i> نسخ معلومات الاتصال
+                </button>
+            </div>
+            
+            <div id="noConnection" class="text-center">
+                <p>❌ لم تقم بإنشاء خادم بعد. إبدأ بإنشاء خادم للاتصال بالأجهزة.</p>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card">
+            <h2><i class="fas fa-bolt"></i> إجراءات سريعة</h2>
+            
+            <div class="control-grid">
+                <div class="control-item" onclick="showNotification('تم تفعيل مراقبة الشاشة', 'success')">
+                    <div class="control-icon">🖥️</div>
+                    <h3>مراقبة الشاشة</h3>
+                    <p>عرض شاشة الجهاز البعيد مباشرة</p>
+                </div>
+                
+                <div class="control-item" onclick="showNotification('تم تفعيل تسجيل المفاتيح', 'success')">
+                    <div class="control-icon">⌨️</div>
+                    <h3>تسجيل المفاتيح</h3>
+                    <p>تسجم كل ما يتم كتابته على الجهاز</p>
+                </div>
+                
+                <div class="control-item" onclick="showNotification('تم تفعيل تتبع الموقع', 'success')">
+                    <div class="control-icon">📍</div>
+                    <h3>تتبع الموقع</h3>
+                    <p>معرفة موقع الجهاز الجغرافي</p>
+                </div>
+                
+                <div class="control-item" onclick="showNotification('تم تفعيل إدارة الملفات', 'success')">
+                    <div class="control-icon">📁</div>
+                    <h3>إدارة الملفات</h3>
+                    <p>تصفح وإدارة ملفات الجهاز البعيد</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Log -->
+        <div class="card">
+            <h2><i class="fas fa-clipboard-list"></i> سجل النشاطات</h2>
+            
+            <div class="activity-log" id="activityLog">
+                <div class="log-entry">✅ تم تحميل النظام بنجاح</div>
+                <div class="log-entry">🔄 النظام جاهز للعمل</div>
+                <div class="log-entry">🔒 اتصال آمن ومشفر</div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-tabs">
+            <a href="index.html" class="nav-tab active">
+                <i class="fas fa-home"></i> الرئيسية
+            </a>
+            <a href="dashboard.html" class="nav-tab">
+                <i class="fas fa-tachometer-alt"></i> لوحة التحكم
+            </a>
+            <a href="monitor.html" class="nav-tab">
+                <i class="fas fa-desktop"></i> مراقبة الشاشة
+            </a>
+            <a href="control.html" class="nav-tab">
+                <i class="fas fa-gamepad"></i> التحكم عن بعد
+            </a>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>

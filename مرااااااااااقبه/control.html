@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التحكم عن بعد - نظام المراقبة</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.csss">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🎮 التحكم عن بعد</h2>
+                <p>التحكم الكامل في الجهاز</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html">
+                    <i class="fas fa-home"></i> الرئيسية
+                </a>
+                <a href="dashboard.html">
+                    <i class="fas fa-tachometer-alt"></i> لوحة التحكم
+                </a>
+                <a href="monitor.html">
+                    <i class="fas fa-desktop"></i> مراقبة الشاشة
+                </a>
+                <a href="control.html" class="active">
+                    <i class="fas fa-gamepad"></i> التحكم عن بعد
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Remote Control Panel -->
+            <div class="card">
+                <h2><i class="fas fa-mouse-pointer"></i> التحكم في الماوس</h2>
+                
+                <div class="control-panel">
+                    <div class="mouse-controls">
+                        <button class="btn btn-primary" onclick="enableMouseControl()">
+                            <i class="fas fa-mouse"></i> تفعيل التحكم
+                        </button>
+                        <button class="btn btn-warning" onclick="disableMouseControl()">
+                            <i class="fas fa-ban"></i> إلغاء التحكم
+                        </button>
+                        <button class="btn btn-success" onclick="leftClick()">
+                            <i class="fas fa-hand-pointer"></i> زر أيسر
+                        </button>
+                        <button class="btn btn-info" onclick="rightClick()">
+                            <i class="fas fa-hand-pointer"></i> زر أيمن
+                        </button>
+                    </div>
+                    
+                    <div class="mouse-settings">
+                        <div class="form-group">
+                            <label>سرعة الماوس:</label>
+                            <input type="range" id="mouseSpeed" min="1" max="10" value="5" class="form-control" onchange="updateMouseSpeed()">
+                            <span id="speedValue">متوسطة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Keyboard Control -->
+            <div class="card">
+                <h2><i class="fas fa-keyboard"></i> التحكم في لوحة المفاتيح</h2>
+                
+                <div class="keyboard-controls">
+                    <button class="btn btn-primary" onclick="enableKeyboardControl()">
+                        <i class="fas fa-keyboard"></i> تفعيل التحكم
+                    </button>
+                    <button class="btn btn-warning" onclick="disableKeyboardControl()">
+                        <i class="fas fa-ban"></i> إلغاء التحكم
+                    </button>
+                    <button class="btn btn-success" onclick="startKeylogger()">
+                        <i class="fas fa-record-vinyl"></i> بدء التسجيل
+                    </button>
+                    <button class="btn btn-danger" onclick="stopKeylogger()">
+                        <i class="fas fa-stop"></i> إيقاف التسجيل
+                    </button>
+                </div>
+                
+                <div class="keyboard-preview">
+                    <h4>آخر الضغطات:</h4>
+                    <div class="keystrokes-log" id="keystrokesLog">
+                        <div>لم يتم تسجيل أي ضغطات بعد</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- File Management -->
+            <div class="card">
+                <h2><i class="fas fa-folder"></i> إدارة الملفات</h2>
+                
+                <div class="file-controls">
+                    <button class="btn btn-primary" onclick="browseFiles()">
+                        <i class="fas fa-folder-open"></i> تصفح الملفات
+                    </button>
+                    <button class="btn btn-success" onclick="uploadFile()">
+                        <i class="fas fa-upload"></i> رفع ملف
+                    </button>
+                    <button class="btn btn-warning" onclick="downloadFile()">
+                        <i class="fas fa-download"></i> تحميل ملف
+                    </button>
+                    <button class="btn btn-info" onclick="takeScreenshot()">
+                        <i class="fas fa-camera"></i> لقطة شاشة
+                    </button>
+                </div>
+                
+                <div class="file-browser">
+                    <h4>الملفات الأخيرة:</h4>
+                    <div class="files-list" id="filesList">
+                        <div class="file-item">
+                            <i class="fas fa-file"></i> document.txt
+                        </div>
+                        <div class="file-item">
+                            <i class="fas fa-image"></i> screenshot.png
+                        </div>
+                        <div class="file-item">
+                            <i class="fas fa-file-pdf"></i> report.pdf
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Commands -->
+            <div class="card">
+                <h2><i class="fas fa-terminal"></i> أوامر النظام</h2>
+                
+                <div class="system-commands">
+                    <div class="form-group">
+                        <label>أمر النظام:</label>
+                        <input type="text" id="systemCommand" class="form-control" placeholder="أدخل الأمر المطلوب...">
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="executeCommand()">
+                        <i class="fas fa-play"></i> تنفيذ الأمر
+                    </button>
+                    <button class="btn btn-warning" onclick="clearCommand()">
+                        <i class="fas fa-eraser"></i> مسح
+                    </button>
+                </div>
+                
+                <div class="command-output">
+                    <h4>نتيجة التنفيذ:</h4>
+                    <div class="output-log" id="commandOutput">
+                        <div>أدخل أمراً لرؤية النتيجة هنا</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Log -->
+            <div class="card">
+                <h2><i class="fas fa-clipboard-list"></i> سجل التحكم</h2>
+                <div class="activity-log" id="  

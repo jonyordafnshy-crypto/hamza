@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - نظام المراقبة عن بعد</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🖥️ لوحة التحكم</h2>
+                <p>نظام المراقبة عن بعد</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html">
+                    <i class="fas fa-home"></i> الرئيسية
+                </a>
+                <a href="dashboard.html" class="active">
+                    <i class="fas fa-tachometer-alt"></i> لوحة التحكم
+                </a>
+                <a href="monitor.html">
+                    <i class="fas fa-desktop"></i> مراقبة الشاشة
+                </a>
+                <a href="control.html">
+                    <i class="fas fa-gamepad"></i> التحكم عن بعد
+                </a>
+                <a href="#" onclick="exportLogs()">
+                    <i class="fas fa-download"></i> تصدير السجلات
+                </a>
+                <a href="#" onclick="showNotification('تم إغلاق الجلسة', 'success')">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Connection Status -->
+            <div class="connection-status">
+                <div class="status-dot online"></div>
+                <span id="connectionText">متصل بالخادم - جاهز للمراقبة</span>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="connectedDevices">0</div>
+                    <div class="stat-label">الأجهزة المتصلة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalSessions">0</div>
+                    <div class="stat-label">جلسات المراقبة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeConnections">0</div>
+                    <div class="stat-label">اتصالات نشطة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="systemUptime">00:00</div>
+                    <div class="stat-label">مدة التشغيل</div>
+                </div>
+            </div>
+
+            <!-- Monitor Grid -->
+            <div class="monitor-grid">
+                <!-- Live Screen -->
+                <div class="card">
+                    <h2><i class="fas fa-desktop"></i> الشاشة الحية</h2>
+                    <div class="live-screen" id="liveScreen">
+                        <div class="screen-placeholder">
+                            <i class="fas fa-desktop" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                            <p>جاري تحميل الشاشة الحية...</p>
+                            <p>الاتصال نشط - جاري بث الشاشة</p>
+                        </div>
+                    </div>
+                    <div class="controls-panel" style="margin-top: 15px;">
+                        <button class="btn btn-primary" onclick="startScreenShare()">
+                            <i class="fas fa-play"></i> بدء البث
+                        </button>
+                        <button class="btn btn-warning" onclick="takeScreenshot()">
+                            <i class="fas fa-camera"></i> لقطة شاشة
+                        </button>
+                        <button class="btn btn-danger" onclick="stopScreenShare()">
+                            <i class="fas fa-stop"></i> إيقاف البث
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Controls Panel -->
+                <div class="controls-panel">
+                    <!-- System Info -->
+                    <div class="control-section">
+                        <h3><i class="fas fa-info-circle"></i> معلومات النظام</h3>
+                        <div id="systemInfo">
+                            <p><strong>حالة الاتصال:</strong> <span class="status-online">نشط</span></p>
+                            <p><strong>مدة التشغيل:</strong> <span id="uptime">00:00:00</span></p>
+                            <p><strong>آخر تحديث:</strong> <span id="lastUpdate">--:--:--</span></p>
+                            <p><strong>جودة البث:</strong> <span id="streamQuality">عالية</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Controls -->
+                    <div class="control-section">
+                        <h3><i class="fas fa-cog"></i> تحكم سريع</h3>
+                        <button class="btn btn-success" onclick="enableKeyboardMonitoring()" style="width: 100%; margin-bottom: 10px;">
+                            <i class="fas fa-keyboard"></i> تفعيل تسجيل المفاتيح
+                        </button>
+                        <button class="btn btn-warning" onclick="enableLocationTracking()" style="width: 100%; margin-bottom: 10px;">
+                            <i class="fas fa-map-marker-alt"></i> تفعيل تتبع الموقع
+                        </button>
+                        <button class="btn btn-primary" onclick="openFileManager()" style="width: 100%;">
+                            <i class="fas fa-folder-open"></i> فتح مدير الملفات
+                        </button>
+                    </div>
+
+                    <!-- Connection Settings -->
+                    <div class="control-section">
+                        <h3><i class="fas fa-wifi"></i> إعدادات الاتصال</h3>
+                        <div class="form-group">
+                            <label>جودة البث:</label>
+                            <select class="form-control" id="qualitySelect" onchange="changeStreamQuality()">
+                                <option value="low">منخفضة (أسرع)</option>
+                                <option value="medium" selected>متوسطة</option>
+                                <option value="high">عالية (أفضل)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>معدل التحديث:</label>
+                            <select class="form-control" id="refreshRate" onchange="changeRefreshRate()">
+                                <option value="1000">1 ثانية</option>
+                                <option value="500" selected>0.5 ثانية</option>
+                                <option value="250">0.25 ثانية</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Log -->
+            <div class="card">
+                <h2><i class="fas fa-clipboard-list"></i> سجل النشاطات المباشر</h2>
+                <div class="activity-log" id="dashboardLog">
+                    <div class="log-entry success">✅ تم الاتصال بالخادم بنجاح</div>
+                    <div class="log-entry">🔄 جاري تحميل بيانات المراقبة</div>
+                    <div class="log-entry">🔒 الاتصال آمن ومشفر</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
